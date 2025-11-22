@@ -1,0 +1,18 @@
+@import "tailwindcss";
+:root {
+  --brand-1: #6c63ff;
+  --brand-2: #00bfa6;
+}
+body {
+  font-family: "Roboto", system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial;
+}
+/* small helper: visually-hidden for screen-readers */
+.sr-only {
+  position: absolute !important;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
+}

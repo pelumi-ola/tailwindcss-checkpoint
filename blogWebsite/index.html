@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tailwind CSS Checkpoint - Blog Landing</title>
+
+    <link href="./src/output.css" rel="stylesheet" />
+    <script
+      src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"
+      defer
+    ></script>
+
+    <!-- Small accessible reset & fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <!-- ========== HEADER ========== -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+          <!-- logo / brand -->
+          <a href="#" class="flex items-center gap-3">
+            <!-- simple icon -->
+            <div
+              class="w-10 h-10 rounded-lg bg-gradient-to-r from-[var(--brand-1)] to-[var(--brand-2)] flex items-center justify-center text-white font-bold"
+            >
+              B
+            </div>
+            <span class="text-lg font-semibold">Blogging Studio</span>
+          </a>
+
+          <!-- desktop nav -->
+          <nav class="hidden md:flex items-center gap-6">
+            <a href="#" class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Home</a
+            >
+            <a
+              href="#featured"
+              class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Featured</a
+            >
+            <a
+              href="#categories"
+              class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Categories</a
+            >
+            <a
+              href="#recent"
+              class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Recent</a
+            >
+            <a
+              href="#contact"
+              class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Contact</a
+            >
+          </nav>
+
+          <!-- mobile menu button -->
+          <div class="md:hidden">
+            <button
+              id="menu-toggle"
+              aria-expanded="false"
+              aria-controls="mobile-menu"
+              class="p-2 rounded-md hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-[var(--brand-1)]"
+            >
+              <span class="sr-only">Open main menu</span>
+              <!-- hamburger -->
+              <svg
+                id="hamburger"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-gray-700"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M4 6h16M4 12h16M4 18h16"
+                />
+              </svg>
+              <!-- X icon (hidden) -->
+              <svg
+                id="close-icon"
+                xmlns="http://www.w3.org/2000/svg"
+                class="h-6 w-6 text-gray-700 hidden"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  stroke-width="2"
+                  d="M6 18L18 6M6 6l12 12"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- mobile menu -->
+      <div id="mobile-menu" class="md:hidden hidden border-t">
+        <div class="px-4 py-4 space-y-2">
+          <a
+            href="#"
+            class="block text-base font-medium hover:text-[var(--brand-1)]"
+            >Home</a
+          >
+          <a
+            href="#featured"
+            class="block text-base font-medium hover:text-[var(--brand-1)]"
+            >Featured</a
+          >
+          <a
+            href="#categories"
+            class="block text-base font-medium hover:text-[var(--brand-1)]"
+            >Categories</a
+          >
+          <a
+            href="#recent"
+            class="block text-base font-medium hover:text-[var(--brand-1)]"
+            >Recent</a
+          >
+          <a
+            href="#contact"
+            class="block text-base font-medium hover:text-[var(--brand-1)]"
+            >Contact</a
+          >
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== HERO ========== -->
+    <section class="relative">
+      <div
+        class="bg-[url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?q=80&w=1680&auto=format&fit=crop&ixlib=rb-4.0.3&s=')] bg-cover bg-center h-72 md:h-[420px] flex items-center"
+      >
+        <!-- gradient overlay -->
+        <div
+          class="absolute inset-0 bg-gradient-to-r from-[var(--brand-1)]/70 to-[var(--brand-2)]/65"
+        ></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+          <div class="text-center md:text-left md:max-w-2xl">
+            <h1
+              class="text-3xl md:text-5xl font-extrabold text-white leading-tight mb-3"
+            >
+              Thoughts, Ideas & Code
+              <span
+                class="block text-yellow-100 text-2xl md:text-3xl font-semibold"
+                >Welcome to Blogging Studio</span
+              >
+            </h1>
+            <p class="text-white/90 mb-4 max-w-xl">
+              A modern blog template built with Tailwind discover articles,
+              tutorials and project stories.
+            </p>
+            <div
+              class="flex flex-col sm:flex-row gap-3 justify-center md:justify-start"
+            >
+              <a
+                href="#featured"
+                class="inline-flex items-center justify-center px-5 py-3 rounded-md bg-white text-[var(--brand-1)] font-semibold shadow hover:opacity-95"
+                >Explore Featured</a
+              >
+              <a
+                href="#contact"
+                class="inline-flex items-center justify-center px-5 py-3 rounded-md bg-transparent border border-white/40 text-white font-medium hover:bg-white/10"
+                >Subscribe</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FEATURED POSTS ========== -->
+    <section id="featured" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+      <h2 class="text-2xl font-bold mb-4">Featured Posts</h2>
+      <p class="text-gray-600 mb-6 max-w-2xl">
+        Hand-picked articles and tutorials to help you master modern frontend
+        development.
+      </p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- card 1 -->
+        <article
+          class="bg-white rounded-xl overflow-hidden shadow-soft hover:shadow-medium transition"
+        >
+          <img
+            class="w-full h-44 object-cover"
+            src="https://images.unsplash.com/photo-1761839258239-2be2146f1605?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDF8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+            alt="post image 1"
+          />
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">Design Systems 101</h3>
+            <p class="text-sm text-gray-600 mb-4">
+              Learn how to build scalable, consistent design systems for fast
+              product design.
+            </p>
+            <a
+              href="#"
+              class="text-[var(--brand-1)] font-medium hover:underline"
+              >Read article →</a
+            >
+          </div>
+        </article>
+
+        <!-- card 2 -->
+        <article
+          class="bg-white rounded-xl overflow-hidden shadow-soft hover:shadow-medium transition"
+        >
+          <img
+            class="w-full h-44 object-cover"
+            src="https://images.unsplash.com/photo-1505685296765-3a2736de412f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s="
+            alt="post image 2"
+          />
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">JavaScript Patterns</h3>
+            <p class="text-sm text-gray-600 mb-4">
+              Practical patterns and architecture for writing maintainable
+              JavaScript.
+            </p>
+            <a
+              href="#"
+              class="text-[var(--brand-1)] font-medium hover:underline"
+              >Read article →</a
+            >
+          </div>
+        </article>
+
+        <!-- card 3 -->
+        <article
+          class="bg-white rounded-xl overflow-hidden shadow-soft hover:shadow-medium transition"
+        >
+          <img
+            class="w-full h-44 object-cover"
+            src="https://images.unsplash.com/photo-1485217988980-11786ced9454?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s="
+            alt="post image 3"
+          />
+          <div class="p-5">
+            <h3 class="text-lg font-semibold mb-2">CSS Tricks & Tips</h3>
+            <p class="text-sm text-gray-600 mb-4">
+              Modern CSS techniques to make layout and design easier and more
+              flexible.
+            </p>
+            <a
+              href="#"
+              class="text-[var(--brand-1)] font-medium hover:underline"
+              >Read article →</a
+            >
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ========== CATEGORIES ========== -->
+    <section
+      id="categories"
+      class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12"
+    >
+      <h2 class="text-2xl font-bold mb-4">Categories</h2>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="#"
+          class="px-3 py-1 rounded-full bg-[var(--brand-1)]/10 text-[var(--brand-1)] text-sm font-medium"
+          >Design</a
+        >
+        <a
+          href="#"
+          class="px-3 py-1 rounded-full bg-[var(--brand-2)]/10 text-[var(--brand-2)] text-sm font-medium"
+          >Frontend</a
+        >
+        <a
+          href="#"
+          class="px-3 py-1 rounded-full bg-yellow-100 text-yellow-600 text-sm font-medium"
+          >Career</a
+        >
+        <a
+          href="#"
+          class="px-3 py-1 rounded-full bg-indigo-50 text-indigo-600 text-sm font-medium"
+          >Tools</a
+        >
+        <a
+          href="#"
+          class="px-3 py-1 rounded-full bg-gray-100 text-gray-700 text-sm font-medium"
+          >Tutorials</a
+        >
+      </div>
+    </section>
+
+    <!-- ========== RECENT POSTS ========== -->
+    <section id="recent" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+      <h2 class="text-2xl font-bold mb-4">Recent Posts</h2>
+
+      <ul class="divide-y">
+        <li class="py-4 flex justify-between items-start">
+          <div>
+            <a href="#" class="text-lg font-medium hover:text-[var(--brand-1)]"
+              >How I structure React projects</a
+            >
+            <p class="text-sm text-gray-500">Oct 12, 2025 • 6 min read</p>
+          </div>
+          <a href="#" class="text-[var(--brand-1)] font-medium">Read</a>
+        </li>
+
+        <li class="py-4 flex justify-between items-start">
+          <div>
+            <a href="#" class="text-lg font-medium hover:text-[var(--brand-1)]"
+              >Accessibility in forms</a
+            >
+            <p class="text-sm text-gray-500">Oct 7, 2025 • 4 min read</p>
+          </div>
+          <a href="#" class="text-[var(--brand-1)] font-medium">Read</a>
+        </li>
+
+        <li class="py-4 flex justify-between items-start">
+          <div>
+            <a href="#" class="text-lg font-medium hover:text-[var(--brand-1)]"
+              >State management options</a
+            >
+            <p class="text-sm text-gray-500">Sep 30, 2025 • 7 min read</p>
+          </div>
+          <a href="#" class="text-[var(--brand-1)] font-medium">Read</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== NEWSLETTER FORM ========== -->
+    <section id="newsletter" class="bg-white border-t">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        <div class="md:flex md:items-center md:justify-between">
+          <div class="md:flex-1">
+            <h3 class="text-xl font-semibold">Subscribe to the newsletter</h3>
+            <p class="text-gray-600">
+              Get the latest posts and resources straight to your inbox.
+            </p>
+          </div>
+
+          <form
+            class="mt-6 md:mt-0 md:flex md:items-center md:gap-3"
+            onsubmit="event.preventDefault(); alert('Subscribed!')"
+          >
+            <label for="email" class="sr-only">Email address</label>
+            <input
+              id="email"
+              type="email"
+              required
+              placeholder="Your email"
+              class="w-full md:w-72 px-4 py-2 border rounded-md focus:ring-2 focus:ring-[var(--brand-1)] outline-none"
+            />
+            <button
+              type="submit"
+              class="mt-3 md:mt-0 md:inline-flex px-5 py-2 bg-[var(--brand-1)] text-white rounded-md font-semibold hover:opacity-95"
+            >
+              Subscribe
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== FOOTER ========== -->
+    <footer class="bg-gray-900 text-gray-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div
+          class="flex flex-col md:flex-row items-center justify-between gap-6"
+        >
+          <p class="text-sm">© 2025 Blogging Studio. All rights reserved.</p>
+
+          <div class="flex gap-4 items-center">
+            <!-- Twitter -->
+            <a href="#" class="text-gray-200 hover:text-white">
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M23 4.56c-.8.36-1.66.6-2.56.71a4.48 4.48 0 0 0 1.97-2.48 8.96 8.96 0 0 1-2.84 1.08 4.48 4.48 0 0 0-7.63 4.09A12.72 12.72 0 0 1 3.15 3.15a4.48 4.48 0 0 0 1.39 5.98 4.42 4.42 0 0 1-2.03-.56v.06a4.48 4.48 0 0 0 3.59 4.39 4.5 4.5 0 0 1-2.02.08 4.49 4.49 0 0 0 4.19 3.12 8.99 8.99 0 0 1-5.56 1.92c-.36 0-.72-.02-1.07-.06A12.66 12.66 0 0 0 8.7 21c8.07 0 12.49-6.69 12.49-12.49 0-.19-.01-.39-.02-.58A8.94 8.94 0 0 0 23 4.56z"
+                />
+              </svg>
+            </a>
+
+            <!-- GitHub -->
+            <a href="#" class="text-gray-200 hover:text-white">
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.11.82-.26.82-.577 0-.285-.01-1.04-.015-2.04-3.338.726-4.042-1.61-4.042-1.61-.546-1.387-1.333-1.756-1.333-1.756-1.09-.745.083-.73.083-.73 1.205.085 1.84 1.237 1.84 1.237 1.07 1.834 2.807 1.305 3.492.998.108-.776.418-1.305.76-1.605-2.665-.304-5.467-1.333-5.467-5.93 0-1.31.467-2.382 1.235-3.222-.123-.303-.536-1.524.117-3.176 0 0 1.008-.322 3.3 1.23a11.5 11.5 0 0 1 3.003-.404c1.02.005 2.045.138 3.003.404 2.29-1.553 3.297-1.23 3.297-1.23.655 1.652.242 2.873.12 3.176.77.84 1.234 1.912 1.234 3.222 0 4.61-2.807 5.625-5.48 5.922.43.372.81 1.102.81 2.222 0 1.606-.015 2.898-.015 3.294 0 .32.216.694.825.576C20.565 21.796 24 17.296 24 12c0-6.63-5.37-12-12-12z"
+                />
+              </svg>
+            </a>
+
+            <!-- LinkedIn -->
+            <a href="#" class="text-gray-200 hover:text-white">
+              <svg
+                class="w-5 h-5"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.025-3.036-1.849-3.036-1.849 0-2.132 1.445-2.132 2.939v5.666H9.356V9h3.414v1.561h.049c.476-.9 1.637-1.849 3.369-1.849 3.602 0 4.268 2.37 4.268 5.455v6.285zM5.337 7.433a2.07 2.07 0 1 1 0-4.14 2.07 2.07 0 0 1 0 4.14zM6.997 20.452H3.676V9h3.321v11.452z"
+                />
+              </svg>
+            </a>
+          </div>
+
+          <nav class="flex items-center gap-4">
+            <a href="#" class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Home</a
+            >
+            <a
+              href="#featured"
+              class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Featured</a
+            >
+            <a
+              href="#categories"
+              class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Categories</a
+            >
+            <a
+              href="#recent"
+              class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Recent</a
+            >
+            <a
+              href="#contact"
+              class="text-sm font-medium hover:text-[var(--brand-1)]"
+              >Contact</a
+            >
+          </nav>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./index.js" defer></script>
+  </body>
+</html>
